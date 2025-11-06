@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Panel - MINAPUR / PROGRAMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand-900:#002b59;
+    --brand-700:#0a4a86;
+    --muted:#6b7280;
+    --card-bg: #ffffff;
+    --page-bg: linear-gradient(135deg,#eaf3fc 0%, #f7fbff 100%);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: var(--page-bg);
+    color:#0b1220;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding: 36px 20px;
+  }
+
+  header.site-header{
+    max-width:1100px;
+    margin:0 auto 26px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:14px 20px;
+    border-radius:12px;
+    background: linear-gradient(90deg, rgba(0,43,89,0.95), rgba(10,74,134,0.95));
+    color:#fff;
+    box-shadow: 0 8px 28px rgba(2,30,60,0.12);
+  }
+  header .title{
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.4px;
+  }
+  header .subtitle{opacity:0.9; font-weight:500; font-size:13px}
+
+  .container{
+    max-width:1100px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: 0 12px 30px rgba(10,35,80,0.06);
+    margin-bottom: 26px;
+  }
+
+  .grid {
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap: 22px;
+  }
+
+  /* login area (right column) */
+  .login-box {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  label{font-weight:600; font-size:14px; margin-bottom:6px; color:#0b1220}
+  select, input[type="password"], input[type="text"], input[type="email"], textarea, input[type="number"], input[type="date"]{
+    width:100%;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid #e6e9ef;
+    background:#fbfdff;
+    font-size:14px;
+    outline:none;
+  }
+  select:focus, input:focus, textarea:focus{box-shadow:0 6px 18px rgba(10,74,134,0.06); border-color:var(--brand-700)}
+
+  .btn {
+    display:inline-block;
+    background: var(--brand-700);
+    border:none;
+    color:#fff;
+    padding:12px 16px;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+    width:100%;
+    margin-top:6px;
+  }
+  .btn:hover{background:var(--brand-900)}
+
+  .small {
+    font-size:13px;
+    color:var(--muted);
+  }
+  .error {
+    color:#b00020;
+    font-weight:600;
+    display:none;
+    margin-top:6px;
+  }
+
+  /* Formularios (left column) */
+  .form-area { max-height: 80vh; overflow:auto; padding-right:8px; }
+  h1.page-title{ font-size:20px; margin:0 0 12px; color:var(--brand-900) }
+  h2.section { font-size:15px; color:var(--brand-700); margin-top:20px; border-bottom:2px solid rgba(10,74,134,0.08); padding-bottom:8px; }
+
+  .row{display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:10px;}
+  .full{grid-column:1/-1}
+  textarea { min-height:90px; resize:vertical; padding-top:10px }
+
+  .meta-note{ font-size:13px; color:var(--muted); margin-top:10px; }
+
+  .logout {
+    margin-top:12px;
+    background:#f3f4f6;
+    color:#0b1220;
+    border-radius:10px;
+    padding:10px;
+    text-align:center;
+    cursor:pointer;
+    border:1px solid #e6e9ef;
+  }
+
+  @media (max-width:980px){
+    .grid{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    .login-box{order:-1}
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="title">Panel Corporativo — Formularios</div>
+      <div class="subtitle">Accesos diferenciados por empresa · Envío a: meleciojosepadilla0@gmail.com</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card grid">
+      <!-- LEFT: formularios (ocultos hasta login) -->
+      <div class="form-area" id="formsArea">
+
+        <!-- MINAPUR FORM (hidden by default) -->
+        <section id="formMinapur" class="card" style="display:none;">
+          <h1 class="page-title">Plan de Metas — MINAPUR</h1>
+          <form action="https://formsubmit.co/meleciojosepadilla0@gmail.com" method="POST">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="Formulario MINAPUR - Plan de Metas">
+            <input type="hidden" name="_next" value="https://example.com/gracias.html">
+
+            <h2 class="section">Datos Generales</h2>
+            <div class="row">
+              <div>
+                <label>Nombre del responsable</label>
+                <input type="text" name="Nombre" required placeholder="Nombre completo">
+              </div>
+              <div>
+                <label>Correo electrónico</label>
+                <input type="email" name="Correo" placeholder="correo@dominio.com" required>
+              </div>
+
+              <!-- Plan de Metas -->
+              <div class="full"><h2 class="section">Plan de Metas</h2></div>
+
+              <div>
+                <label>Cantidad de seguimiento y control de la comercialización a realizar</label>
+                <input type="text" name="Cantidad_seguimiento_y_control_a_realizar">
+              </div>
+              <div>
+                <label>Jornadas de fiscalizaciones en centros de acopio a realizar</label>
+                <input type="text" name="Jornadas_fiscalizaciones_a_realizar">
+              </div>
+              <div>
+                <label>Mecanismos de cooperación para mejorar el seguimiento y control a realizar</label>
+                <input type="text" name="Mecanismos_cooperacion_a_realizar">
+              </div>
+              <div>
+                <label>Cantidad de documentos legales administrativo y técnico por verificar</label>
+                <input type="text" name="Documentos_legales_por_verificar">
+              </div>
+
+              <div>
+                <label>Número de permisologías y actas convenios</label>
+                <input type="text" name="Permisologias_y_actas_convenios">
+              </div>
+              <div>
+                <label>Manual a diseñar de normas, procedimientos y reglamento</label>
+                <input type="text" name="Manual_normas_procedimientos">
+              </div>
+
+              <div>
+                <label>Nóminas a registrar</label>
+                <input type="text" name="Nominas_a_registrar">
+              </div>
+              <div>
+                <label>Cantidad de nóminas por calcular</label>
+                <input type="text" name="Nominas_por_calcular">
+              </div>
+
+              <div>
+                <label>Pago en lapsos (declaraciones fiscales y parafiscales)</label>
+                <input type="text" name="Pago_declaraciones">
+              </div>
+              <div>
+                <label>Monto por recaudar</label>
+                <input type="text" name="Monto_por_recaudar">
+              </div>
+
+              <div>
+                <label>Monto por aportar al fondo</label>
+                <input type="text" name="Monto_por_aportar_fondo">
+              </div>
+              <div>
+                <label>Número de informes por elaborar</label>
+                <input type="text" name="Informes_por_elaborar">
+              </div>
+
+              <div>
+                <label>Instrumentos administrativos por incluir</label>
+                <input type="text" name="Instrumentos_administrativos">
+              </div>
+              <div>
+                <label>Número de mecanismos de control sobre actividades por mejorar</label>
+                <input type="text" name="Mecanismos_control_mejorar">
+              </div>
+
+              <div>
+                <label>Número de permisologías a otorgar</label>
+                <input type="text" name="Permisologias_a_otorgar">
+              </div>
+              <div>
+                <label>Número de jornadas de fiscalización en centros de acopio a realizar</label>
+                <input type="text" name="Jornadas_fiscalizacion_realizar">
+              </div>
+
+              <div>
+                <label>Centros de acopio a beneficiar por las jornadas</label>
+                <input type="text" name="Centros_acopio_beneficiar">
+              </div>
+
+              <div class="full"><h2 class="section">Acciones Ejecutadas</h2></div>
+
+              <div>
+                <label>Cantidad de seguimiento y control de la comercialización realizados</label>
+                <input type="text" name="Seguimiento_y_control_realizados">
+              </div>
+              <div>
+                <label>Jornadas de fiscalización en centros de acopio ferroso y no ferroso realizados</label>
+                <input type="text" name="Fiscalizacion_ferroso_realizadas">
+              </div>
+
+              <div>
+                <label>Jornadas de fiscalización en centros de acopio de material granular realizados</label>
+                <input type="text" name="Fiscalizacion_granular_realizadas">
+              </div>
+              <div>
+                <label>Mecanismos de cooperación realizados</label>
+                <input type="text" name="Mecanismos_cooperacion_realizados">
+              </div>
+
+              <div>
+                <label>Número de documentos legales administrativo y técnico verificados</label>
+                <input type="text" name="Documentos_verificados">
+              </div>
+              <div>
+                <label>Permisologías y actas convenios realizados</label>
+                <input type="text" name="Permisologias_actas_realizados">
+              </div>
+
+              <div>
+                <label>Manual de normas y reglamento completado</label>
+                <input type="text" name="Manual_completado">
+              </div>
+              <div>
+                <label>Nóminas registradas</label>
+                <input type="text" name="Nominas_registradas">
+              </div>
+
+              <div>
+                <label>Cantidad de nóminas calculadas</label>
+                <input type="text" name="Nominas_calculadas">
+              </div>
+              <div>
+                <label>Pago de declaraciones fiscales y parafiscales mensuales realizados</label>
+                <input type="text" name="Pagos_realizados">
+              </div>
+
+              <div>
+                <label>Monto de recaudación</label>
+                <input type="text" name="Monto_recaudacion">
+              </div>
+              <div>
+                <label>Monto aportado al fondo</label>
+                <input type="text" name="Monto_aportado">
+              </div>
+
+              <div>
+                <label>Número de informes elaborados</label>
+                <input type="text" name="Informes_elaborados">
+              </div>
+              <div>
+                <label>Instrumentos administrativos incluidos</label>
+                <input type="text" name="Instrumentos_incluidos">
+              </div>
+
+              <div>
+                <label>Mecanismos de control mejorados</label>
+                <input type="text" name="Mecanismos_mejorados">
+              </div>
+              <div>
+                <label>Permisologías otorgadas</label>
+                <input type="text" name="Permisologias_otorgadas">
+              </div>
+
+              <div>
+                <label>Jornadas de fiscalización en centros de acopio realizadas</label>
+                <input type="text" name="Jornadas_fiscalizacion_realizadas">
+              </div>
+              <div>
+                <label>Centros de acopio beneficiados</label>
+                <input type="text" name="Centros_acopio_beneficiados">
+              </div>
+
+              <div>
+                <label>Tipo de producto</label>
+                <input type="text" name="Tipo_de_producto">
+              </div>
+              <div>
+                <label>Toneladas de producto ferroso y no ferroso extraído</label>
+                <input type="text" name="Toneladas_producto">
+              </div>
+
+              <div>
+                <label>Producto granular extraído (m³)</label>
+                <input type="text" name="Producto_granular">
+              </div>
+              <div>
+                <label>Material cobre en toneladas</label>
+                <input type="text" name="Material_cobre_toneladas">
+              </div>
+
+              <div>
+                <label>Cantidad de producción mensual</label>
+                <input type="text" name="Produccion_mensual">
+              </div>
+              <div>
+                <label>Origen de financiamiento</label>
+                <input type="text" name="Origen_financiamiento">
+              </div>
+
+              <div>
+                <label>Costo de acción ejecutada</label>
+                <input type="text" name="Costo_accion">
+              </div>
+              <div>
+                <label>Días de ejecución</label>
+                <input type="number" name="Dias_ejecucion" min="0">
+              </div>
+
+              <div>
+                <label>Fecha de inicio</label>
+                <input type="date" name="Fecha_inicio">
+              </div>
+              <div>
+                <label>Fecha de culminación</label>
+                <input type="date" name="Fecha_culminacion">
+              </div>
+
+              <div class="full">
+                <label>Coordenadas (lat,long)</label>
+                <input type="text" name="Coordenadas" placeholder="Ej: 10.12345,-66.12345">
+              </div>
+
+              <div class="full" style="margin-top:18px;">
+                <button class="btn" type="submit">Enviar formulario MINAPUR</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- PROGRAMA FORM -->
+        <section id="formPrograma" class="card" style="display:none;">
+          <h1 class="page-title">Programa — Plan y Acciones</h1>
+          <form action="https://https://formspree.io/f/abcde123" method="POST">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="Formulario PROGRAMA - Plan y Acciones">
+            <input type="hidden" name="_next" value="https://example.com/gracias.html">
+
+            <h2 class="section">Datos Generales del Programa</h2>
+            <div class="row">
+              <div>
+                <label>Nombre de Programa</label>
+                <input type="text" name="Nombre-de-Programa" placeholder="">
+              </div>
+              <div>
+                <label>Nombre de Proyecto</label>
+                <input type="text" name="Nombre-de-Proyecto">
+              </div>
+
+              <div>
+                <label>Nombre de Plan</label>
+                <input type="text" name="Nombre-de-Plan">
+              </div>
+              <div>
+                <label>Número de Personal Activo</label>
+                <input type="number" name="Numero-de-Personal-Activo" min="0">
+              </div>
+
+              <div>
+                <label>Tipo de Personal Activo</label>
+                <input type="text" name="Tipo-de-Personal-Activo">
+              </div>
+              <div>
+                <label>Vértice</label>
+                <input type="text" name="Vertice">
+              </div>
+
+              <div class="full"><h2 class="section">Metas</h2></div>
+
+              <div>
+                <label>Acompañamientos a nuevos emprendedores - Meta</label>
+                <input type="text" name="Acompañamientos-a-nuevos-emprendedores-Meta">
+              </div>
+              <div>
+                <label>Entrega de personalidad jurídica y exoneración de pago - Meta</label>
+                <input type="text" name="Entrega-de-personalidad-Juridica-y-exoneracion-de-pago-Meta">
+              </div>
+
+              <div>
+                <label>Inscripción de RIF Jurídico - Meta</label>
+                <input type="text" name="Incripcion-de-Rif-Juridico-Meta">
+              </div>
+              <div>
+                <label>Formaciones - Meta</label>
+                <input type="text" name="Formaciones-Meta">
+              </div>
+
+              <div>
+                <label>Ferias - Meta</label>
+                <input type="text" name="Ferias-Meta">
+              </div>
+              <div>
+                <label>Promociones - Meta</label>
+                <input type="text" name="Promociones-Meta">
+              </div>
+
+              <div>
+                <label>Meta de revisión y entrega de propuesta de Ley</label>
+                <input type="text" name="Meta-de-Revision-y-entrega-de-Propuesta-de-Ley">
+              </div>
+              <div>
+                <label>Meta georreferenciar innovadores</label>
+                <input type="text" name="Meta-Georeferenciar-Innovadores">
+              </div>
+
+              <div>
+                <label>Meta investigación científica productiva</label>
+                <input type="text" name="Meta-Investigacion-Cientifica-Productiva">
+              </div>
+              <div>
+                <label>Meta visitas a los municipios</label>
+                <input type="text" name="Meta-Vistitas-a-los-Municipios">
+              </div>
+
+              <div class="full"><h2 class="section">ACCIONES / Logros</h2></div>
+
+              <div>
+                <label>Acompañamientos a nuevos emprendedores - Logro</label>
+                <input type="text" name="Acompañamientos-a-nuevos-emprendedores-Logro">
+              </div>
+              <div>
+                <label>Entrega de personalidad jurídica y exoneración - Logro</label>
+                <input type="text" name="Entrega-de-personalidad-Juridica-y-exoneracion-de-pago-Logro">
+              </div>
+
+              <div>
+                <label>Inscripción de RIF Jurídico - Logro</label>
+                <input type="text" name="Incripcion-de-Rif-Juridico-Logro">
+              </div>
+              <div>
+                <label>Formaciones - Logro</label>
+                <input type="text" name="Formaciones-Logro">
+              </div>
+
+              <div>
+                <label>Ferias - Logro</label>
+                <input type="text" name="Ferias-Logro">
+              </div>
+              <div>
+                <label>Promociones - Logro</label>
+                <input type="text" name="Promociones-Logro">
+              </div>
+
+              <div>
+                <label>Logro de revisión y entrega de propuesta de Ley</label>
+                <input type="text" name="Logro-de-Revision-y-entrega-de-Propuesta-de-Ley">
+              </div>
+              <div>
+                <label>Logro georreferenciar innovadores</label>
+                <input type="text" name="Logro-Georeferenciar-Innovadores">
+              </div>
+
+              <div>
+                <label>Logro investigación científica productiva</label>
+                <input type="text" name="Logro-Investigacion-Cientifica-Productiva">
+              </div>
+              <div>
+                <label>Logro visitas a los municipios</label>
+                <input type="text" name="Logro-Vistitas-a-los-Municipios">
+              </div>
+
+              <div class="full">
+                <label>Otras actividades no planificadas (detalle)</label>
+                <textarea name="Otras-Actividades-no-planificadas" placeholder="Describa..."></textarea>
+              </div>
+
+              <div>
+                <label>Número de actividades no planificadas</label>
+                <input type="number" name="Numero-de-Actividades-no-planificadas" min="0">
+              </div>
+              <div>
+                <label>Número de participantes en las actividades</label>
+                <input type="number" name="Numero-de-Participantes-en-las-actividades" min="0">
+              </div>
+
+              <div>
+                <label>Número de comunidades atendidas</label>
+                <input type="number" name="Numero-de-comunidades-atendidas" min="0">
+              </div>
+              <div>
+                <label>Número de innovadores</label>
+                <input type="number" name="Numero-de-innovadores" min="0">
+              </div>
+
+              <div>
+                <label>Número de emprendedores</label>
+                <input type="number" name="Numero-de-emprendedores" min="0">
+              </div>
+              <div>
+                <label>Origen de financiamiento</label>
+                <input type="text" name="origen-de-financiamiento">
+              </div>
+
+              <div>
+                <label>Monto de presupuesto</label>
+                <input type="text" name="Monto-de-Presupuesto">
+              </div>
+              <div>
+                <label>Costo de producción</label>
+                <input type="text" name="Costo-de-produccion">
+              </div>
+
+              <div>
+                <label>Tiempo de ejecución</label>
+                <input type="text" name="Tiempo-de-Ejecucion" placeholder="Ej: 30 días">
+              </div>
+              <div>
+                <label>Fecha de inicio</label>
+                <input type="date" name="Fecha-de-inicio">
+              </div>
+
+              <div>
+                <label>Fecha de culminación</label>
+                <input type="date" name="Fecha-de-Culminacion">
+              </div>
+              <div>
+                <label>Categoría de producto</label>
+                <input type="text" name="Categoria-Producto">
+              </div>
+
+              <div class="full">
+                <label>Coordenada (lat,long)</label>
+                <input type="text" name="Coordenada" placeholder="10.12345,-66.12345">
+              </div>
+
+              <div class="full" style="margin-top:18px;">
+                <button class="btn" type="submit">Enviar formulario PROGRAMA</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT: Login -->
+      <aside class="card login-box" id="loginCard">
+        <h2 style="margin:0 0 6px; color:var(--brand-900)">Acceso Autorizado</h2>
+        <div class="small">Seleccione su empresa y escriba la contraseña asignada</div>
+
+        <label style="margin-top:12px;">Empresa</label>
+        <select id="empresaSelect" aria-label="Seleccionar empresa">
+          <option value="">-- Seleccionar empresa --</option>
+          <option value="minapur">MINAPUR</option>
+          <option value="programa">PROGRAMA</option>
+        </select>
+
+        <label style="margin-top:8px;">Contraseña</label>
+        <input id="passInput" type="password" placeholder="Contraseña">
+
+        <button class="btn" onclick="login()">Entrar</button>
+        <div id="errorMsg" class="error">Empresa o contraseña incorrecta</div>
+
+        <div class="meta-note">Si necesita cambiar las contraseñas o el correo de envío, edite el bloque <code>accesos</code> en el script al final del archivo.</div>
+
+        <div style="margin-top:10px;">
+          <button class="logout" id="btnBack" onclick="goBack()" style="display:none;">Cerrar sesión (Volver)</button>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+<script>
+  /**
+   * ACCESOS:
+   * - Cambie las contraseñas aquí si desea.
+   * - 'form' es el id del bloque de formulario que se mostrará.
+   *
+   * Recomendación: cambie las claves por otras más seguras antes de producción.
+   */
+  const accesos = {
+    // Contraseña por defecto para MINAPUR
+    minapur: { pass: "metas2025", form: "formMinapur" },
+
+    // Contraseña por defecto para PROGRAMA (los campos que enviaste)
+    programa: { pass: "programa2025", form: "formPrograma" }
+  };
+
+  function hideAllForms(){
+    document.querySelectorAll("#formsArea section").forEach(s => s.style.display = "none");
+  }
+
+  function login(){
+    const empresa = document.getElementById("empresaSelect").value;
+    const pass = document.getElementById("passInput").value;
+    const error = document.getElementById("errorMsg");
+    const btnBack = document.getElementById("btnBack");
+
+    error.style.display = "none";
+
+    if(!empresa){
+      error.textContent = "Seleccione una empresa.";
+      error.style.display = "block";
+      return;
+    }
+
+    if(accesos[empresa] && accesos[empresa].pass === pass){
+      // mostrar formulario correspondiente
+      hideAllForms();
+      const formId = accesos[empresa].form;
+      const el = document.getElementById(formId);
+      if(el) el.style.display = "block";
+
+      // mostrar boton volver, ocultar login
+      document.getElementById("loginCard").style.display = "none";
+      btnBack.style.display = "inline-block";
+      // scroll hacia arriba del formulario
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      error.textContent = "Empresa o contraseña incorrecta";
+      error.style.display = "block";
+    }
+  }
+
+  function goBack(){
+    // ocultar formularios y volver al login
+    hideAllForms();
+    document.getElementById("loginCard").style.display = "block";
+    document.getElementById("btnBack").style.display = "none";
+    document.getElementById("passInput").value = "";
+    document.getElementById("empresaSelect").value = "";
+    document.getElementById("errorMsg").style.display = "none";
+  }
+
+  // Al cargar, ocultar todo
+  hideAllForms();
+</script>
+</body>
+</html> cambial 
